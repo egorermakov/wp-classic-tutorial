@@ -1,0 +1,194 @@
+/*
+Theme Name: My Theme
+Description: Простая классическая тема WordPress.
+Version: 1.0.0
+Text Domain: my-theme
+*/
+
+:root {
+	--color-background: #ffffff;
+	--color-text: #1a1a1a;
+	--color-muted: #555555;
+	--color-link: #0000ee;
+	--color-link-hover: #0000bb;
+
+	--font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--font-size: 18px;
+	--line-height: 1.6;
+
+	--container-width: 1100px;
+	--gap: 30px;
+	--spacing: 20px;
+}
+
+html {
+	box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+body {
+	margin: 0;
+	background-color: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-family);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--color-link);
+	text-decoration: underline;
+}
+
+a:hover,
+a:focus {
+	color: var(--color-link-hover);
+}
+
+/* Текст, который читают только скринридеры. */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
+
+p,
+ul,
+ol {
+	margin: 0 0 var(--spacing);
+}
+
+ul,
+ol {
+	padding-left: 24px;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--container-width);
+	margin: 0 auto;
+	padding: 0 var(--spacing);
+}
+
+.layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gap);
+	padding: var(--gap) var(--spacing) 40px;
+}
+
+.content {
+	flex: 7 1 0;
+	min-width: 0;
+}
+
+.sidebar {
+	flex: 3 1 0;
+	min-width: 0;
+}
+
+.site-header {
+	padding: var(--gap) 0 var(--spacing);
+}
+
+.site-title {
+	margin: 0 0 15px;
+	font-size: 2em;
+	font-weight: bold;
+}
+
+.site-title a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.main-navigation ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.main-navigation li {
+	display: inline-block;
+	margin-right: var(--spacing);
+}
+
+.post {
+	margin-bottom: 45px;
+}
+
+.post::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+.entry-meta {
+	color: var(--color-muted);
+}
+
+.entry-thumbnail {
+	float: left;
+	max-width: 240px;
+	margin: 0 var(--spacing) 10px 0;
+}
+
+.entry-thumbnail-full {
+	margin: 0 0 var(--spacing);
+}
+
+.pagination .nav-links {
+	display: flex;
+	gap: 15px;
+}
+
+.widget {
+	margin-bottom: var(--gap);
+}
+
+.site-footer {
+	padding: var(--spacing) 0;
+	color: var(--color-muted);
+}
+
+.site-footer p {
+	margin: 0;
+}
+
+@media (max-width: 780px) {
+	.layout {
+		flex-direction: column;
+	}
+
+	.content,
+	.sidebar {
+		width: 100%;
+	}
+
+	.entry-thumbnail {
+		float: none;
+		max-width: 100%;
+		margin: 0 0 15px;
+	}
+
+	.main-navigation li {
+		display: block;
+		margin: 0 0 10px;
+	}
+}
